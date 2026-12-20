@@ -45,10 +45,6 @@ npm install
 npm start
 ```
 
-## Capturas de tela
-
-_Adicione aqui prints do app e uma foto da montagem do Arduino._
-
 ## Observações
 
 - As APIs usadas (`odiloncorrea.com`) foram fornecidas pelo professor para a atividade da disciplina.
