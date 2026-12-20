@@ -1,0 +1,7 @@
+{
+  "name": "arduinoAPI",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

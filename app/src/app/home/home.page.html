@@ -1,0 +1,65 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Monitor de Temperatura</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Dispositivo e Envio</ion-card-title>
+      <ion-card-subtitle>Consulta automática a cada 10 segundos</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Identificação</ion-label>
+        <ion-input
+          type="text"
+          [(ngModel)]="identificacao"
+          (ionChange)="iniciarConsultaAutomatica()"
+          placeholder="Ex: Odilon">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Temperatura para envio (°C)</ion-label>
+        <ion-input
+          type="number"
+          [(ngModel)]="temperatura">
+        </ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="ion-margin-top" (click)="enviar()">
+        Enviar Temperatura
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" class="ion-margin-top" (click)="iniciarConsultaAutomatica()">
+        Consultar Agora
+      </ion-button>
+
+      <p *ngIf="mensagem">{{ mensagem }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Última Temperatura Registrada</ion-card-title>
+      <ion-card-subtitle>ID: {{ identificacao }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p *ngIf="erroConsulta">{{ erroConsulta }}</p>
+
+      <div *ngIf="ultimaLeitura">
+        <h2><strong>{{ ultimaLeitura.temperatura }} °C</strong></h2>
+        <p><strong>Registro ID:</strong> {{ ultimaLeitura.id }}</p>
+        <p><strong>Identificação:</strong> {{ ultimaLeitura.identificacao }}</p>
+        <p><strong>Data/Hora:</strong> {{ ultimaLeitura.data_hora }}</p>
+        <p><strong>IP:</strong> {{ ultimaLeitura.ip }}</p>
+      </div>
+
+      <p *ngIf="!ultimaLeitura && !erroConsulta">Carregando leitura...</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
