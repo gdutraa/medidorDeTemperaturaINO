@@ -1,6 +1,6 @@
 # Medidor de Temperatura com Arduino
 
-Projeto desenvolvido durante o ensino médio técnico no **CEFET**. Um sensor de temperatura conectado a um Arduino envia as leituras para uma API na internet, e um aplicativo mobile/web mostra a última temperatura registrada em tempo quase real.
+Projeto desenvolvido durante o ensino médio técnico na UFCI-MG (antigo CEFET-MG). Um sensor de temperatura conectado a um Arduino envia as leituras para uma API na internet, e um aplicativo mobile/web mostra a última temperatura registrada em tempo quase real.
 
 ## Como funciona
 
